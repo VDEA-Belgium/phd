@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctoraatsverdediging Victor Van der Elst</title>
+<meta name="description" content="Openbare doctoraatsverdediging van Victor Van der Elst, donderdag 28 januari 2027 om 17u. Bevestig hier uw aanwezigheid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#08152f;--navy2:#0c2552;--blue:#017dc7;--ink:#14171c;--mute:#5d636c;--line:#dfe3e8;--bg:#eef1f5;--field:#f7f9fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.card{max-width:520px;margin:clamp(0px,5vw,48px) auto;background:#fff;box-shadow:0 1px 2px rgba(8,21,47,.06),0 12px 40px rgba(8,21,47,.08)}
+.top{background:linear-gradient(180deg,var(--navy),var(--navy2));padding:34px 28px}
+.top img{display:block;width:100%;height:auto}
+.head{background:var(--blue);color:#fff;padding:22px 28px 24px}
+.head p{margin:0;font-size:14px;color:rgba(255,255,255,.85)}
+.head h1{margin:4px 0 0;font-size:30px;font-weight:300;line-height:1.15}
+.head .t{margin-top:10px;font-size:14px;font-weight:500;color:#fff;line-height:1.4}
+.body{padding:24px 28px 30px}
+.when{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin:0 0 22px;font-size:15px}
+.when dt{color:var(--mute)}.when dd{margin:0}
+.ph{color:#9097a1;font-style:italic}
+h2{font-size:17px;font-weight:600;margin:0 0 4px}
+.small{font-size:14px;color:var(--mute);margin:0}
+form{display:grid;gap:14px;margin-top:16px}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}
+input[type=text],input[type=email],input[type=number],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:3px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:72px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:12px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--blue);flex:none}
+button{font:inherit;font-weight:500;min-height:46px;border:0;border-radius:3px;background:var(--blue);color:#fff;cursor:pointer}
+button:hover{background:#0068a8}button:disabled{opacity:.6}
+#status{margin:0;font-size:15px}
+.done{display:none;text-align:center;padding:18px 0 6px}
+.sent form{display:none}.sent .done{display:block}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}.body,.head{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top"><img src="img/array_photo.webp" width="1100" height="443" alt="Foto van het driehoekige antennerooster uit het proefschrift"></div>
+  <div class="head">
+    <p>Openbare doctoraatsverdediging</p>
+    <h1>Victor Van der Elst</h1>
+    <p class="t">Air-Filled Reconfigurable Antennas for Array-Based High-Efficiency Wireless Systems</p>
+  </div>
+  <div class="body" id="box">
+    <dl class="when">
+      <dt>Wanneer</dt><dd>donderdag 28 januari 2027, 17u</dd>
+      <dt>Waar</dt><dd><span class="ph">locatie volgt</span></dd>
+      <dt>Nadien</dt><dd>receptie</dd>
+    </dl>
+    <h2>Bent u erbij?</h2>
+    <p class="small">Graag een antwoord vóór 14 januari 2027.</p>
+    <form id="f" novalidate>
+      <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
+      <div class="row">
+        <label>Ik kom naar
+          <select name="aanwezig">
+            <option>De verdediging en de receptie</option>
+            <option>Enkel de verdediging</option>
+            <option>Enkel de receptie</option>
+            <option>Ik kan niet komen</option>
+          </select>
+        </label>
+        <label>Personen<input type="number" name="personen" min="1" max="12" value="1" inputmode="numeric"></label>
+      </div>
+      <label><span>Opmerking <span class="small" style="display:inline;font-weight:400">(optioneel)</span></span><textarea name="opmerking" placeholder="Dieetwensen, een bericht…"></textarea></label>
+      <label class="chk"><input type="checkbox" name="boek" value="ja"> Ik wil graag een gedrukt exemplaar van het boek</label>
+      <button type="submit" id="send">Versturen</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done"><h2>Bedankt!</h2><p class="small" id="doneTxt">Uw antwoord is goed ontvangen.</p></div>
+  </div>
+</main>
+<script>
+{
+// Where replies go: set this once the form service is chosen.
+const ENDPOINT = "";
+const f = document.getElementById('f'), st = document.getElementById('status'), btn = document.getElementById('send');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!f.naam.value.trim()) { st.textContent = 'Vul aub uw naam in.'; f.naam.focus(); return; }
+  if (!ENDPOINT) { st.textContent = 'Het formulier is nog niet actief.'; return; }
+  btn.disabled = true; st.textContent = 'Bezig met versturen…';
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
+    if (!r.ok) throw new Error(r.status);
+    if (f.aanwezig.value === 'Ik kan niet komen') document.getElementById('doneTxt').textContent = 'Jammer dat u er niet bij kan zijn. Bedankt om het te laten weten.';
+    document.getElementById('box').classList.add('sent');
+  } catch { st.textContent = 'Versturen lukte niet. Probeer het zo meteen opnieuw.'; btn.disabled = false; }
+});
+}
+</script>
+</body>
+</html>
