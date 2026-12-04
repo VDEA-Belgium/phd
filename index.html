@@ -56,7 +56,7 @@ button:hover{background:#0068a8}button:disabled{opacity:.6}
     </dl>
     <h2>Bent u erbij?</h2>
     <p class="small">Graag een antwoord vóór 14 januari 2027.</p>
-    <form id="f" novalidate>
+    <form id="f" action="https://form.taxi/s/5jvlpud5" method="POST" novalidate>
       <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
       <div class="row">
         <label>Ik kom naar
@@ -80,7 +80,7 @@ button:hover{background:#0068a8}button:disabled{opacity:.6}
 <script>
 {
 // Where replies go: set this once the form service is chosen.
-const ENDPOINT = "";
+const ENDPOINT = "https://form.taxi/s/5jvlpud5";
 const f = document.getElementById('f'), st = document.getElementById('status'), btn = document.getElementById('send');
 f.addEventListener('submit', async e => {
   e.preventDefault();
@@ -88,8 +88,8 @@ f.addEventListener('submit', async e => {
   if (!ENDPOINT) { st.textContent = 'Het formulier is nog niet actief.'; return; }
   btn.disabled = true; st.textContent = 'Bezig met versturen…';
   try {
-    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
-    if (!r.ok) throw new Error(r.status);
+    // no-cors: the reply is delivered, but the service's answer can't be read across sites.
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new FormData(f) });
     if (f.aanwezig.value === 'Ik kan niet komen') document.getElementById('doneTxt').textContent = 'Jammer dat u er niet bij kan zijn. Bedankt om het te laten weten.';
     document.getElementById('box').classList.add('sent');
   } catch { st.textContent = 'Versturen lukte niet. Probeer het zo meteen opnieuw.'; btn.disabled = false; }
