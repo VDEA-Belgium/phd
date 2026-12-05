@@ -54,6 +54,8 @@ button:hover{background:#0068a8}button:disabled{opacity:.6}
     <p class="small">Graag een antwoord vóór 14 januari 2027.</p>
     <form id="f" action="https://form.taxi/s/5jvlpud5" method="POST" novalidate>
       <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
+      <label>E-mailadres<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <p class="small" style="margin-top:-8px">Om u later praktische info te kunnen sturen.</p>
       <div class="row">
         <label>Ik kom naar
           <select name="aanwezig">
@@ -80,6 +82,8 @@ const f = document.getElementById('f'), st = document.getElementById('status'), 
 f.addEventListener('submit', async e => {
   e.preventDefault();
   if (!f.naam.value.trim()) { st.textContent = 'Vul aub uw naam in.'; f.naam.focus(); return; }
+  const em = f.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { st.textContent = 'Vul aub een geldig e-mailadres in.'; f.email.focus(); return; }
   if (!ENDPOINT) { st.textContent = 'Het formulier is nog niet actief.'; return; }
   btn.disabled = true; st.textContent = 'Bezig met versturen…';
   try {
