@@ -14,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .card{max-width:980px;margin:clamp(0px,5vw,48px) auto;background:#fff;box-shadow:0 1px 2px rgba(8,21,47,.06),0 12px 40px rgba(8,21,47,.08);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .cover{background:#fff}
 .cover img{display:block;width:100%;height:auto}
+.who{display:flex;align-items:center;gap:16px;margin-bottom:20px}.who img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.who h1{margin-bottom:0}
 .kick{margin:0;font-size:14px;color:var(--mute)}
 h1{margin:2px 0 20px;font-size:30px;font-weight:300;line-height:1.15}
 .body{padding:36px 36px 34px;align-self:center}
@@ -43,8 +44,8 @@ button:hover{background:#0068a8}button:disabled{opacity:.6}
 <main class="card">
   <div class="cover"><img src="img/cover_front.webp" width="1000" height="1498" alt="Voorkant van het proefschrift: Air-Filled Reconfigurable Antennas for Array-Based High-Efficiency Wireless Systems, Victor Van der Elst"></div>
   <div class="body" id="box">
-    <p class="kick">Openbare doctoraatsverdediging</p>
-    <h1>Victor Van der Elst</h1>
+    <div class="who"><img src="img/victor.webp" width="120" height="120" alt="Victor Van der Elst"><div><p class="kick">Openbare doctoraatsverdediging</p>
+    <h1>Victor Van der Elst</h1></div></div>
     <dl class="when">
       <dt>Wanneer</dt><dd>donderdag 28 januari 2027, 17u</dd>
       <dt>Waar</dt><dd><span class="ph">locatie volgt</span></dd>
